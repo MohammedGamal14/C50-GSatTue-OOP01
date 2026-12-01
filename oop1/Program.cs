@@ -191,7 +191,9 @@ namespace oop1
 
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            #region Create DeliveryCenter
+            DeliveryCenter deliveryCenter = new DeliveryCenter();
+            #endregion
         }
     }
 }
