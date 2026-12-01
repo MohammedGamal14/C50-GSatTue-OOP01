@@ -194,6 +194,48 @@ namespace oop1
             #region Create DeliveryCenter
             DeliveryCenter deliveryCenter = new DeliveryCenter();
             #endregion
+
+
+            #region Read three shipments
+            for (int shipmentNumber = 1; shipmentNumber <= 3; shipmentNumber++)
+            {
+                Console.WriteLine("Enter Shipment " + shipmentNumber + " Data");
+
+                Console.Write("Tracking Code: ");
+                string trackingCode = Console.ReadLine()!;
+
+                Console.Write("Description: ");
+                string description = Console.ReadLine()!;
+
+                Console.Write("Weight: ");
+                double weight = double.Parse(Console.ReadLine()!);
+
+                Console.Write("Delivery Fee: ");
+                decimal deliveryFee = decimal.Parse(Console.ReadLine()!);
+
+                Console.Write("City: ");
+                string city = Console.ReadLine()!;
+
+                Console.Write("Street: ");
+                string street = Console.ReadLine()!;
+
+                Console.Write("Building Number: ");
+                int buildingNumber = int.Parse(Console.ReadLine()!);
+
+                DeliveryAddress destination = new DeliveryAddress(city, street, buildingNumber);
+                Shipment newShipment = new Shipment(trackingCode, description, weight, deliveryFee, destination);
+
+                if (deliveryCenter.AddShipment(newShipment))
+                {
+                    Console.WriteLine("Shipment added successfully.");
+                }
+                else
+                {
+                    Console.WriteLine("Delivery center is full.");
+                }
+                Console.WriteLine();
+            }
+            #endregion
         }
     }
 }
