@@ -236,6 +236,18 @@ namespace oop1
                 Console.WriteLine();
             }
             #endregion
+
+
+            #region Struct copy test
+            Console.WriteLine("--- Struct Copy Test ---");
+            DeliveryAddress originalAddress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            DeliveryAddress copiedAddress = originalAddress;
+            copiedAddress.BuildingNumber = 20;
+            copiedAddress.Street = "Makram Ebeid Street";
+
+            Console.WriteLine("Original Address: " + originalAddress.GetFullAddress());
+            Console.WriteLine("Copied Address: " + copiedAddress.GetFullAddress());
+            #endregion
         }
     }
 }
