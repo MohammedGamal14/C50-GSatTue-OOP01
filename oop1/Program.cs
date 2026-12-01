@@ -160,6 +160,34 @@ namespace oop1
         }
         #endregion
 
+        #region DeliveryCenter
+        /* Create a DeliveryCenter struct that stores up to 10 shipments
+           using a private Shipment[] array, with an AddShipment method. */
+        public struct DeliveryCenter
+        {
+            private Shipment[] shipments;
+
+            public DeliveryCenter()
+            {
+                shipments = new Shipment[10];
+            }
+
+            // Adds the shipment to the first available position
+            public bool AddShipment(Shipment newShipment)
+            {
+                for (int shipmentIndex = 0; shipmentIndex < shipments.Length; shipmentIndex++)
+                {
+                    // an empty slot is a default Shipment (its TrackingCode is null)
+                    if (shipments[shipmentIndex].TrackingCode == null)
+                    {
+                        shipments[shipmentIndex] = newShipment;
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+        #endregion
 
         static void Main(string[] args)
         {
