@@ -33,6 +33,28 @@ namespace oop1
            valid state and lets the internal implementation change without breaking other code. */
         #endregion
 
+        #region DeliveryAddress
+        /* Create a DeliveryAddress struct with City, Street, BuildingNumber,
+           a constructor that initializes all fields, and GetFullAddress(). */
+        public struct DeliveryAddress
+        {
+            public string City;
+            public string Street;
+            public int BuildingNumber;
+
+            public DeliveryAddress(string city, string street, int buildingNumber)
+            {
+                City = city;
+                Street = street;
+                BuildingNumber = buildingNumber;
+            }
+
+            public string GetFullAddress()
+            {
+                return BuildingNumber + " " + Street + ", " + City;
+            }
+        }
+        #endregion
         static void Main(string[] args)
         {
             Console.WriteLine("Hello, World!");
