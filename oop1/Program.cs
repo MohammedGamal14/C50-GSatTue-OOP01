@@ -16,6 +16,23 @@ namespace oop1
            reference, so both variables point to the SAME object. A modification made through
            one variable is visible through the other. */
         #endregion
+
+        #region Question 2
+        /* a) Identify at least three problems with this design from an encapsulation perspective.
+           Answer:
+           1. All fields are public, so any code can read and change them directly.
+           2. There is no validation: Weight and DeliveryFee can be zero or negative,
+              and Description can be null or empty.
+           3. There is no way to make a value read-only or to calculate a value automatically.
+           4. Changing the internal data later would break all code that uses these fields.
+
+           b) How can private fields and public properties improve this design?
+           Answer: Private fields hide the data from outside code. Public properties control
+           access: validation goes in the set accessor, read-only values use get only, and
+           private set allows changes only from inside the struct. This keeps the object in a
+           valid state and lets the internal implementation change without breaking other code. */
+        #endregion
+
         static void Main(string[] args)
         {
             Console.WriteLine("Hello, World!");
